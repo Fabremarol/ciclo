@@ -1,0 +1,313 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+/* ============================================
+   Pigo Perez - Cycling E-Commerce
+   Brand Colors: Dark Black, Sky Blue, White
+   ============================================ */
+
+/* --- Theme Tokens (Tailwind v4) --- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-border: var(--border-color);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-primary-lightest: #CAF0F8;
+  --color-primary-lighter: #90E0EF;
+  --color-primary-light: #48CAE4;
+  --color-primary: #00B4D8;
+  --color-primary-dark: #0096C7;
+
+  --color-dark-lightest: #415A77;
+  --color-dark-light: #2B3A4A;
+  --color-dark: #1B2838;
+  --color-dark-deep: #0D1B2A;
+
+  --color-accent-orange: #FF6B35;
+  --color-accent-green: #06D6A0;
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  --font-heading: var(--font-geist-sans), system-ui, sans-serif;
+
+  /* Custom animations */
+  --animate-fadeIn: fadeIn 0.5s ease-in-out;
+  --animate-slideUp: slideUp 0.5s ease-out;
+  --animate-slideDown: slideDown 0.5s ease-out;
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ============================================
+   CSS Custom Properties - Light Theme (default)
+   ============================================ */
+:root {
+  /* Backgrounds */
+  --background: #FFFFFF;
+  --foreground: #0D1B2A;
+  --surface: #F8FAFC;
+  --surface-alt: #F1F5F9;
+
+  /* Borders */
+  --border-color: #E2E8F0;
+
+  /* Muted */
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+
+  /* Brand */
+  --primary: #00B4D8;
+  --primary-dark: #0096C7;
+  --primary-light: #48CAE4;
+  --primary-lighter: #90E0EF;
+  --primary-lightest: #CAF0F8;
+
+  /* Accent */
+  --accent-orange: #FF6B35;
+  --accent-green: #06D6A0;
+
+  /* Card */
+  --card-bg: #FFFFFF;
+  --card-border: #E2E8F0;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+
+  /* Header */
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --header-border: #E2E8F0;
+
+  /* Scrollbar */
+  --scrollbar-track: #F1F5F9;
+  --scrollbar-thumb: #CBD5E1;
+  --scrollbar-thumb-hover: #94A3B8;
+}
+
+/* ============================================
+   CSS Custom Properties - Dark Theme
+   ============================================ */
+.dark {
+  --background: #0D1B2A;
+  --foreground: #F8FAFC;
+  --surface: #1B2838;
+  --surface-alt: #2B3A4A;
+
+  --border-color: #2B3A4A;
+
+  --muted: #1B2838;
+  --muted-foreground: #94A3B8;
+
+  --primary: #48CAE4;
+  --primary-dark: #00B4D8;
+  --primary-light: #90E0EF;
+  --primary-lighter: #CAF0F8;
+  --primary-lightest: #E0F7FA;
+
+  --accent-orange: #FF8C5A;
+  --accent-green: #34E4B5;
+
+  --card-bg: #1B2838;
+  --card-border: #2B3A4A;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+
+  --header-bg: rgba(13, 27, 42, 0.9);
+  --header-border: #2B3A4A;
+
+  --scrollbar-track: #1B2838;
+  --scrollbar-thumb: #415A77;
+  --scrollbar-thumb-hover: #4A6A8A;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ============================================
+   Typography
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--foreground);
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+p {
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+/* ============================================
+   Custom Scrollbar
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* ============================================
+   Selection
+   ============================================ */
+::selection {
+  background-color: #00B4D8;
+  color: #FFFFFF;
+}
+
+.dark ::selection {
+  background-color: #48CAE4;
+  color: #0D1B2A;
+}
+
+/* ============================================
+   Glass Morphism Utilities
+   ============================================ */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .glass {
+  background: rgba(27, 40, 56, 0.7);
+  border: 1px solid rgba(65, 90, 119, 0.3);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.dark .glass-strong {
+  background: rgba(27, 40, 56, 0.85);
+  border: 1px solid rgba(65, 90, 119, 0.5);
+}
+
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .glass-subtle {
+  background: rgba(27, 40, 56, 0.4);
+  border: 1px solid rgba(65, 90, 119, 0.2);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 1rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+.dark .glass-card {
+  background: rgba(27, 40, 56, 0.6);
+  border: 1px solid rgba(65, 90, 119, 0.3);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -2px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================
+   Utility: Gradient Backgrounds
+   ============================================ */
+.gradient-primary {
+  background: linear-gradient(135deg, #00B4D8, #0096C7);
+}
+
+.gradient-dark {
+  background: linear-gradient(135deg, #0D1B2A, #1B2838);
+}
+
+.gradient-hero {
+  background: linear-gradient(135deg, #0D1B2A 0%, #1B2838 50%, #0096C7 100%);
+}
+
+.text-gradient-primary {
+  background: linear-gradient(135deg, #00B4D8, #48CAE4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   Focus Styles (Accessibility)
+   ============================================ */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
